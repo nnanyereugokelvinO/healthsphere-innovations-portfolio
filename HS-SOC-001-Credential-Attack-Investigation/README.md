@@ -83,9 +83,14 @@ Containment measures were recommended, not executed.
 - [x] Detection query testing
 - [x] Incident response assessment
 - [x] Incident report sections drafted
-- [ ] Final incident report uploaded
-- [ ] KQL query files uploaded
-- [ ] Supporting evidence verified
+- [x] Final incident report uploaded
+- [x] KQL query files uploaded
+- [x] Evidence register created and verified
+- [ ] Supporting screenshots verified and approved for publication
+
+The investigation and technical documentation are complete.
+Supporting screenshot publication remains pending Cyber Range
+permission and verification of the redacted original evidence.
 
 ## Author
 
