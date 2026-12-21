@@ -1,0 +1,40 @@
+// Project: HS-SOC-001 — Credential Attack Investigation
+// Author: Nnanyereugo Kelvin Oranezu
+// Date: 21 December 2026
+// Platform: Microsoft Sentinel
+// Language: Kusto Query Language (KQL)
+//
+// Purpose:
+// Investigate failed authentication patterns associated
+// with a suspicious source IP address.
+//
+// Investigation lookback: 120 days.
+// Aggregation interval: One minute.
+//
+// Replace the placeholder with an authorised source IP
+// before executing this query.
+
+DeviceLogonEvents_CL
+| where TimeGenerated >= ago(120d)
+| where ActionType == "LogonFailed"
+| where RemoteIP == "<SOURCE_IP>"
+| summarize FailedAttempts = count() by bin(TimeGenerated, 1m)
+| sort by FailedAttempts desc
+
+// Investigation findings:
+// Repeated high-frequency authentication bursts.
+// Observed peak: 46 failed attempts per minute.
+//
+// Analyst interpretation:
+// Activity consistent with a suspected automated
+// credential attack. Successful compromise not established.
+//
+// Limitations:
+// 1. Investigation focuses on a single source IP.
+// 2. Fixed time bins may split authentication bursts.
+// 3. Results are ranked by frequency, not chronological order.
+// 4. Failed authentication alone does not establish compromise.
+// 5. Custom table availability depends on the environment.
+//
+// The original source IP has been withheld for privacy
+// and responsible public portfolio documentation.
